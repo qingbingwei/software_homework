@@ -1,0 +1,250 @@
+[
+  {
+    "test_id": "TC000",
+    "test_name": "健康检查",
+    "input": "GET /api/health",
+    "expected": "status=ok",
+    "actual": {
+      "message": "版权登记系统运行正常",
+      "status": "ok"
+    },
+    "passed": true,
+    "timestamp": "2025-12-04T15:17:07.821807"
+  },
+  {
+    "test_id": "TC001",
+    "test_name": "上传有效图片-高分辨率",
+    "input": "1920x1080 JPG",
+    "expected": "success=true, 分辨率验证通过",
+    "actual": {
+      "success": true,
+      "message": "图片上传成功，分辨率验证通过",
+      "width": 1920,
+      "height": 1080,
+      "resolution": "1920x1080",
+      "tempPath": "/Users/bytedance/software/copyright-system/backend/uploads/a347b01c-b6e9-43e1-9a21-c66f3a5b20b2.jpg"
+    },
+    "passed": true,
+    "timestamp": "2025-12-04T15:17:07.824189"
+  },
+  {
+    "test_id": "TC002",
+    "test_name": "边界分辨率-800x600",
+    "input": "800x600 PNG",
+    "expected": "success=true",
+    "actual": {
+      "success": true,
+      "message": "图片上传成功，分辨率验证通过",
+      "width": 800,
+      "height": 600,
+      "resolution": "800x600",
+      "tempPath": "/Users/bytedance/software/copyright-system/backend/uploads/76b3b1e9-ff9c-4510-ac7b-1ed04d948d46.png"
+    },
+    "passed": true,
+    "timestamp": "2025-12-04T15:17:07.826134"
+  },
+  {
+    "test_id": "TC003",
+    "test_name": "边界分辨率-800x800",
+    "input": "800x800 PNG",
+    "expected": "success=true",
+    "actual": {
+      "success": true,
+      "message": "图片上传成功，分辨率验证通过",
+      "width": 800,
+      "height": 800,
+      "resolution": "800x800",
+      "tempPath": "/Users/bytedance/software/copyright-system/backend/uploads/6e690653-9f98-4273-b0ae-368e07fd28ed.png"
+    },
+    "passed": true,
+    "timestamp": "2025-12-04T15:17:07.828276"
+  },
+  {
+    "test_id": "TC004",
+    "test_name": "无效分辨率-799x600",
+    "input": "799x600 PNG",
+    "expected": "success=false, 提示分辨率不满足",
+    "actual": {
+      "success": false,
+      "message": "图像分辨率不满足要求，当前分辨率为 799x600，最低要求为 800x600",
+      "width": 799,
+      "height": 600,
+      "resolution": "799x600",
+      "tempPath": "/Users/bytedance/software/copyright-system/backend/uploads/e272f4f5-c746-43e6-b2d9-0280664f1844.png"
+    },
+    "passed": true,
+    "timestamp": "2025-12-04T15:17:07.829892"
+  },
+  {
+    "test_id": "TC005",
+    "test_name": "无效分辨率-800x599",
+    "input": "800x599 PNG",
+    "expected": "success=false, 提示分辨率不满足",
+    "actual": {
+      "success": false,
+      "message": "图像分辨率不满足要求，当前分辨率为 800x599，最低要求为 800x600",
+      "width": 800,
+      "height": 599,
+      "resolution": "800x599",
+      "tempPath": "/Users/bytedance/software/copyright-system/backend/uploads/ab1bfe20-bc4f-4efd-abff-51e62fd9e01d.png"
+    },
+    "passed": true,
+    "timestamp": "2025-12-04T15:17:07.831297"
+  },
+  {
+    "test_id": "TC006",
+    "test_name": "无效分辨率-100x100",
+    "input": "100x100 PNG",
+    "expected": "success=false",
+    "actual": {
+      "success": false,
+      "message": "图像分辨率不满足要求，当前分辨率为 100x100，最低要求为 800x600",
+      "width": 100,
+      "height": 100,
+      "resolution": "100x100",
+      "tempPath": "/Users/bytedance/software/copyright-system/backend/uploads/331e1fdd-7d09-46b5-9dad-76a824bf808c.png"
+    },
+    "passed": true,
+    "timestamp": "2025-12-04T15:17:07.833061"
+  },
+  {
+    "test_id": "TC009",
+    "test_name": "GIF格式",
+    "input": "1000x800 GIF",
+    "expected": "success=true",
+    "actual": {
+      "success": true,
+      "message": "图片上传成功，分辨率验证通过",
+      "width": 1000,
+      "height": 800,
+      "resolution": "1000x800",
+      "tempPath": "/Users/bytedance/software/copyright-system/backend/uploads/63c34e20-fb22-4b73-a0ad-3f55e187688c.gif"
+    },
+    "passed": true,
+    "timestamp": "2025-12-04T15:17:07.834958"
+  },
+  {
+    "test_id": "TC013",
+    "test_name": "标题为空",
+    "input": "title=''",
+    "expected": "success=false, 提示填写标题",
+    "actual": {
+      "success": false,
+      "message": "请填写作品标题"
+    },
+    "passed": true,
+    "timestamp": "2025-12-04T15:17:07.837975"
+  },
+  {
+    "test_id": "TC014",
+    "test_name": "作者为空",
+    "input": "author=''",
+    "expected": "success=false, 提示填写作者",
+    "actual": {
+      "success": false,
+      "message": "请填写作者姓名"
+    },
+    "passed": true,
+    "timestamp": "2025-12-04T15:17:07.840722"
+  },
+  {
+    "test_id": "TC018",
+    "test_name": "登记新作品",
+    "input": "新图片+完整信息",
+    "expected": "success=true, 返回登记号",
+    "actual": {
+      "success": false,
+      "message": "检测到重复作品，相似度为 100.00%",
+      "similarPainting": {
+        "id": "131801ac-19f4-459c-800e-5e7f23cdf2a3",
+        "title": "山水画",
+        "author": "王画家",
+        "registrationTime": "2024-12-04T00:00:00Z",
+        "workType": "国画",
+        "resolution": "1024x768",
+        "featureValue": "p:c0c837c4db3fc932",
+        "imagePath": "/Users/bytedance/software/copyright-system/backend/registered/131801ac-19f4-459c-800e-5e7f23cdf2a3.jpg",
+        "width": 1024,
+        "height": 768
+      },
+      "similarityScore": 1
+    },
+    "passed": false,
+    "timestamp": "2025-12-04T15:17:07.849401"
+  },
+  {
+    "test_id": "TC019",
+    "test_name": "登记不同作品",
+    "input": "不同图片",
+    "expected": "success=true",
+    "actual": {
+      "success": false,
+      "message": "检测到重复作品，相似度为 100.00%",
+      "similarPainting": {
+        "id": "7692d57b-95a8-4c5a-8ca6-a05603312f7b",
+        "title": "油画作品",
+        "author": "李画家",
+        "registrationTime": "2024-12-04T00:00:00Z",
+        "workType": "油画",
+        "resolution": "1280x720",
+        "featureValue": "p:dc6963858f943633",
+        "imagePath": "/Users/bytedance/software/copyright-system/backend/registered/7692d57b-95a8-4c5a-8ca6-a05603312f7b.jpg",
+        "width": 1280,
+        "height": 720
+      },
+      "similarityScore": 1
+    },
+    "passed": false,
+    "timestamp": "2025-12-04T15:17:07.859428"
+  },
+  {
+    "test_id": "TC020",
+    "test_name": "登记重复作品",
+    "input": "完全相同图片",
+    "expected": "success=false, 显示相似作品",
+    "actual": {
+      "success": false,
+      "message": "检测到重复作品，相似度为 100.00%",
+      "similarPainting": {
+        "id": "591961b0-63ee-407e-aaca-bdc12b1b4b0e",
+        "title": "原始作品",
+        "author": "原作者",
+        "registrationTime": "2024-12-04T00:00:00Z",
+        "workType": "数字绘画",
+        "resolution": "1920x1080",
+        "featureValue": "p:92976d6ca96d9291",
+        "imagePath": "/Users/bytedance/software/copyright-system/backend/registered/591961b0-63ee-407e-aaca-bdc12b1b4b0e.jpg",
+        "width": 1920,
+        "height": 1080
+      },
+      "similarityScore": 1
+    },
+    "passed": true,
+    "timestamp": "2025-12-04T15:17:07.902297"
+  },
+  {
+    "test_id": "TC021",
+    "test_name": "登记相似作品",
+    "input": "高度相似图片",
+    "expected": "根据相似度阈值判断",
+    "actual": {
+      "success": false,
+      "message": "检测到重复作品，相似度为 100.00%",
+      "similarPainting": {
+        "id": "591961b0-63ee-407e-aaca-bdc12b1b4b0e",
+        "title": "原始作品",
+        "author": "原作者",
+        "registrationTime": "2024-12-04T00:00:00Z",
+        "workType": "数字绘画",
+        "resolution": "1920x1080",
+        "featureValue": "p:92976d6ca96d9291",
+        "imagePath": "/Users/bytedance/software/copyright-system/backend/registered/591961b0-63ee-407e-aaca-bdc12b1b4b0e.jpg",
+        "width": 1920,
+        "height": 1080
+      },
+      "similarityScore": 1
+    },
+    "passed": true,
+    "timestamp": "2025-12-04T15:17:07.923462"
+  }
+]
